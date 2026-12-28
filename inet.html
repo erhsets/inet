@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Моя перша AI-сторінка</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 24px;
+      text-align: center;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: #fff;
+      background: linear-gradient(45deg, #1e3a8a, #0f766e);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      line-height: 1.1;
+    }
+
+    button {
+      padding: 16px 40px;
+      border: none;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fff;
+      background: #dc2626;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    button:active { transform: translateY(0); }
+
+    button:focus-visible {
+      outline: 3px solid #fde047;
+      outline-offset: 4px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .services { position: relative; }
+
+    #services-btn {
+      color: #1e3a8a;
+      background: #fff;
+    }
+
+    .submenu {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 200px;
+      margin: 0;
+      padding: 8px;
+      list-style: none;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .submenu[hidden] { display: none; }
+
+    .submenu a {
+      display: block;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      color: #1e3a8a;
+      text-decoration: none;
+    }
+
+    .submenu a:hover,
+    .submenu a:focus-visible {
+      outline: none;
+      background: #dbeafe;
+    }
+  </style>
+</head>
+<body>
+  <h1>Моя перша AI-сторінка</h1>
+  <div class="actions">
+    <button type="button" id="greet">Привітатись</button>
+    <div class="services">
+      <button type="button" id="services-btn" aria-expanded="false" aria-controls="services-menu">Послуги</button>
+      <ul class="submenu" id="services-menu" hidden>
+        <li><a href="#product">Товар</a></li>
+        <li><a href="#price">Ціна</a></li>
+        <li><a href="#delivery">Доставка</a></li>
+        <li><a href="#address">Адреса</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("greet").addEventListener("click", () => {
+      alert("Все працює!");
+    });
+
+    const servicesBtn = document.getElementById("services-btn");
+    const servicesMenu = document.getElementById("services-menu");
+
+    function toggleMenu(open) {
+      servicesMenu.hidden = !open;
+      servicesBtn.setAttribute("aria-expanded", String(open));
+    }
+
+    servicesBtn.addEventListener("click", () => toggleMenu(servicesMenu.hidden));
+
+    // Закриваємо меню після вибору пункту, кліку поза ним або натискання Esc
+    servicesMenu.addEventListener("click", () => toggleMenu(false));
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".services")) toggleMenu(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") toggleMenu(false);
+    });
+  </script>
+</body>
+</html>
